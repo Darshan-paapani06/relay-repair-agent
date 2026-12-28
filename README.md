@@ -70,6 +70,9 @@ db.getSiblingDB("relay_demo").calls.find({human: true})
 
 ## LangSmith
 
+[Successful confirmation](https://aws.smith.langchain.com/public/fa9a0c88-3cb9-4d5c-a1fa-67b99af6d496/r) · [Controlled model outage](https://aws.smith.langchain.com/public/a6503959-8d78-44ed-9487-8c3db4bcf667/r)
+
+
 Set LANGSMITH_API_KEY locally, then run `python traces.py`. The first fixture runs a confirmation. The second intentionally points extraction to a closed local port with strict errors so that LangSmith records a failed graph run. Open the relay-repair project and share the two mock runs after reviewing their contents. Hosted trace links require a configured account. Never commit .env.
 
 ### Live smoke test
