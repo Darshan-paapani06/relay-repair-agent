@@ -75,3 +75,7 @@ Set LANGSMITH_API_KEY locally, then run `python traces.py`. The first fixture ru
 ### Live smoke test
 
 On 28 December 2026, the local Qwen3-VL 2B model completed both graph runs with fallback disabled. The English AC complaint was confirmed at 09:00. The Hindi refrigerator request was rescheduled to 16:00. These are two integration checks, not an accuracy benchmark. The application validates explicit times and routine symptom descriptions after generation. An explicit hazard bypasses the model and goes to the human queue.
+
+### Local execution records
+
+[Confirmed visit](local-success.json) and [controlled model outage](local-error.json) are local LangGraph event logs. Run `python offline_runs.py` to reproduce both. These files are separate from hosted LangSmith traces.

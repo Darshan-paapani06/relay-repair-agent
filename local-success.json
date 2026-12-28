@@ -1,0 +1,53 @@
+{
+  "start": "2026-12-28T13:12:53.744482+00:00",
+  "inputs": {
+    "visit": 1,
+    "key": "1",
+    "reply": "AC leaking, near City Mall, 9 am"
+  },
+  "events": [
+    {
+      "time": "2026-12-28T13:12:53.755920+00:00",
+      "node": "calling",
+      "output": {
+        "message": "Thanks for confirming.",
+        "path": [
+          "Calling"
+        ]
+      }
+    },
+    {
+      "time": "2026-12-28T13:12:59.343939+00:00",
+      "node": "detail",
+      "output": {
+        "path": [
+          "Calling",
+          "Details"
+        ],
+        "details": {
+          "problem": "ac leaking",
+          "landmark": "near city mall",
+          "hour": 9,
+          "urgent": false
+        },
+        "engine": "LangChain · qwen3-vl:2b"
+      }
+    },
+    {
+      "time": "2026-12-28T13:12:59.344951+00:00",
+      "node": "decide",
+      "output": {
+        "outcome": "Confirmed",
+        "reason": "Available technician Anil reserved for 9:00.",
+        "path": [
+          "Calling",
+          "Details",
+          "Decision"
+        ]
+      }
+    }
+  ],
+  "mode": "Local LangGraph execution",
+  "status": "success",
+  "end": "2026-12-28T13:12:59.344951+00:00"
+}

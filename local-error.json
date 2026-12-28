@@ -1,0 +1,24 @@
+{
+  "start": "2026-12-28T13:12:59.347394+00:00",
+  "inputs": {
+    "visit": 1,
+    "key": "1",
+    "reply": "AC leaking, near City Mall, 9 am"
+  },
+  "events": [
+    {
+      "time": "2026-12-28T13:12:59.350620+00:00",
+      "node": "calling",
+      "output": {
+        "message": "Thanks for confirming.",
+        "path": [
+          "Calling"
+        ]
+      }
+    }
+  ],
+  "mode": "Local LangGraph execution",
+  "status": "error",
+  "error": "APIConnectionError in detail node during controlled model outage",
+  "end": "2026-12-28T13:13:01.947730+00:00"
+}
