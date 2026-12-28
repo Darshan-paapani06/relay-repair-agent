@@ -2,9 +2,44 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f5f0;color:#172e2b;font:15px 'Segoe UI',sans-serif}header,nav,.line,.tabs{display:flex;align-items:center;gap:12px}header{background:#12332e;color:white;padding:18px 5%;gap:16px}header b{font-size:25px;letter-spacing:-1px}header i{background:#cded79;color:#12332e;border-radius:10px;padding:5px 10px;font:bold 22px Arial}header span{color:#c0d5ca}main{max-width:1310px;margin:auto;padding:25px 4%}h1{font-size:34px;letter-spacing:-1.4px;margin:0 0 6px}h2{font-size:19px;margin:0 0 15px}p{line-height:1.5;margin:6px 0 12px}small,label{display:block;font-size:12px;color:#536862;font-weight:600;letter-spacing:.5px;margin:10px 0 6px}.line{justify-content:space-between}.tabs{margin:20px 0;flex-wrap:wrap}button,select,textarea{font:inherit;border:1px solid #d9dfd6;border-radius:9px;background:white;padding:10px;color:inherit}button{cursor:pointer;font-weight:600}button:hover{border-color:#16806a}button.active,.primary{background:#126653;color:white;border-color:#126653}.primary{width:100%;margin-top:13px;padding:13px}button:disabled{opacity:.6}select,textarea{width:100%}textarea{resize:vertical}section{display:grid;grid-template-columns:38% 1fr;gap:20px;align-items:start}article{background:white;border:1px solid #dde3da;border-radius:17px;padding:21px;margin-bottom:16px}.badge{background:#e6f5d3;color:#31502b;padding:6px 10px;border-radius:30px;font-size:13px}.prompt{padding:14px;background:#eff4ed;border-radius:12px;margin:13px 0}nav{gap:6px}nav button{flex:1;padding:10px 4px}.grid{display:grid;grid-template-columns:65px repeat(3,1fr);gap:6px;align-items:center}.slot{background:#edf2ef;border-radius:9px;padding:10px;border-left:3px solid #99b3a8}.slot small{margin:3px 0 0}.Confirmed,.Rescheduled,.Promoted{background:#ddf2cd;border-color:#74a044}.empty{background:white;border:1px dashed #bfcac3;color:#64736c}.result{background:#143a33;color:white}.result small{color:#b8dcce}.result h2{color:#d5f38b}.route{color:#d5f38b;font-size:13px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 Consolas,monospace}table{width:100%;border-collapse:collapse}td,th{text-align:left;border-bottom:1px solid #e2e6e1;padding:10px}td{vertical-align:top}summary{cursor:pointer}#notice{color:#a63b25}#output{overflow-wrap:anywhere}@media(max-width:850px){section{display:block}.grid{grid-template-columns:45px repeat(3,1fr);font-size:13px}.slot{padding:6px}article{padding:13px;overflow:auto}header span{display:none}.line{flex-wrap:wrap}h1{font-size:27px}}
 </style>
-<header><i>↗</i><b>Relay</b><span> / &nbsp; Repair operations</span><div style="flex:1"></div><span>● &nbsp; Mock data &nbsp; · &nbsp; No live calls</span></header>
-<main><div class="line"><h1>Visit dispatch</h1><b id="day"></b></div><div class="tabs" id="tabs"></div><div id="notice"></div>
-<section id="desk"><article><div class="line"><h2>Call simulator</h2><button onclick="speak()">▶ Read aloud</button></div>
+<style>
+body{font:16px Calibri,Arial,sans-serif;color:#18243e;background:#f8f6ef}
+header{background:#18243e;padding:16px 5%;border-bottom:4px solid #ff8751}
+header b{font:italic bold 32px Georgia}header i{background:#ff8751;color:#18243e;border-radius:0;transform:rotate(-7deg)}
+header span{font:13px Consolas;color:#f8f6ef}
+main{max-width:1410px;padding:22px 5%}
+h1{font:normal 45px/1.1 Georgia;letter-spacing:-2px}
+h2{font:normal 23px Georgia;letter-spacing:-.6px}
+#day,label,small,.route,.badge,th{font:13px Consolas,monospace;color:#485572}
+.tabs{gap:0;border-block:1px solid #18243e;margin:16px 0 22px}
+.tabs button{padding:12px 22px;border:none;background:none;border-radius:0;font-size:16px}
+.tabs button.active{background:#18243e;color:white}
+.tabs button:hover{box-shadow:inset 0 -4px #ff8751}
+section{grid-template-columns:minmax(340px,35%) 1fr;gap:28px}
+article{border:0;border-top:3px solid #18243e;border-radius:0;padding:22px;box-shadow:0 2px 0 #deddd6}
+button,select,textarea,.badge,.prompt,.slot{border-radius:3px}
+button,select,textarea{border-color:#adb5c5}
+button.active,.primary{background:#204cbb;border-color:#204cbb}
+.primary{font-size:18px}.primary:hover{background:#153787}
+.prompt{background:#fff1df;border-left:4px solid #eb692f;font:italic 17px/1.4 Georgia}
+.result{background:#1c3057;border-top:4px solid #ff8751;color:white}
+.result h2{color:white;font-size:27px;margin:7px 0}
+.result small,.route{color:#ffca9f}
+.result pre{color:#e0e9ff;margin:6px 0 0}
+.grid{gap:3px;grid-template-columns:72px repeat(3,1fr)}
+.grid>b{padding:7px;font:600 15px Calibri}
+.slot{background:#edf1fa;border-left:3px solid #6689cc;padding:11px 14px;font-weight:bold}
+.empty{background:#fff;border:1px dashed #bbc1cc;font-weight:normal}
+.Confirmed,.Promoted,.Rescheduled,.badge{background:#d7eed8;color:#1a5536;border-color:#35844d}
+#schedule p{border-top:1px solid #c6c8ca;padding-top:12px;margin-bottom:0}
+th{text-transform:uppercase;letter-spacing:1px;background:#edf1fa}
+tbody tr:nth-child(odd){background:#f9f9f7}
+#other article{border-left:4px solid #ff8751}
+@media(max-width:850px){h1{font-size:34px}.tabs button{padding:9px}.slot{padding:6px}.grid{grid-template-columns:45px repeat(3,1fr)}}
+</style>
+<header><i>↗</i><b>Relay</b><span> / &nbsp; FIELD SERVICE   /   DISPATCH</span><div style="flex:1"></div><span>● &nbsp; Mock data &nbsp; · &nbsp; No live calls</span></header>
+<main><div class="line"><h1>Visit planner</h1><b id="day"></b></div><div class="tabs" id="tabs"></div><div id="notice"></div>
+<section id="desk"><article><div class="line"><h2>Call desk</h2><button onclick="speak()">▶ Read aloud</button></div>
 <label for="person">CUSTOMER</label><select id="person"></select>
 <div class="prompt" id="promptText">Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.</div>
 <nav id="keys"></nav>
@@ -12,7 +47,7 @@
 <label for="reply">What needs repair? Which landmark and time?</label>
 <textarea id="reply" rows="3" placeholder="English, Hindi or Hinglish"></textarea>
 <button class="primary" id="run" onclick="runCall()">Run call →</button></article>
-<div><article id="output" class="result"><h2>Ready for a call</h2>Choose a customer and run a scenario to see the decision.</article><article id="schedule"></article></div></section>
+<div><article id="output" class="result"><h2>Awaiting a response</h2>Choose a customer and run a scenario to see the decision.</article><article id="schedule"></article></div></section>
 <div id="other"></div></main>
 <script>
 const $=id=>document.getElementById(id), esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
@@ -27,7 +62,7 @@ async function load(){
  $('person').innerHTML=data.rows.filter(r=>r.hour).map(r=>'<option value="'+r.id+'">'+esc(r.name)+'  ·  '+r.hour+':00  ·  '+(r.stop?'Do not call':r.status)+'</option>').join('')
  if([...$('person').options].some(o=>o.value===prev))$('person').value=prev
  if(!$('example').options.length){$('example').innerHTML=data.cases.map((c,i)=>'<option value="'+i+'">'+(i+1)+' · '+c[0]+'</option>').join('');$('example').value=11;sample()}
- let html='<div class="line"><h2>Technician schedule</h2><span class="badge">'+data.rows.filter(r=>r.hour).length+' / 12 booked</span></div><div class="grid"><small>TIME</small>'+data.techs.map(t=>'<b>'+esc(t)+'</b>').join('')
+ let html='<div class="line"><h2>Technician roster</h2><span class="badge">'+data.rows.filter(r=>r.hour).length+' / 12 booked</span></div><div class="grid"><small>TIME</small>'+data.techs.map(t=>'<b>'+esc(t)+'</b>').join('')
  for(let h of [9,11,14,16]){html+='<b>'+h+':00</b>';for(let t of [1,2,3]){let r=data.rows.find(x=>x.tech===t&&x.hour===h);html+=r?'<div class="slot '+r.status+'">'+esc(r.name)+'<small>'+r.status+'</small></div>':'<div class="slot empty">Open</div>'}}
  $('schedule').innerHTML=html+'</div><p>Waiting list &nbsp; · &nbsp; '+data.rows.filter(r=>r.status==='Waiting').map(r=>esc(r.name)).join(' → ')+'</p>';show(tab)
 }
@@ -52,3 +87,4 @@ async function runCall(){
 }
 load().catch(e=>$('notice').textContent=e.message)
 </script></html>
+
