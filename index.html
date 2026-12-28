@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Relay · Repair dispatch</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f0;color:#172e2b;font:15px 'Segoe UI',sans-serif}header,nav,.line,.tabs{display:flex;align-items:center;gap:12px}header{background:#12332e;color:white;padding:18px 5%;gap:16px}header b{font-size:25px;letter-spacing:-1px}header i{background:#cded79;color:#12332e;border-radius:10px;padding:5px 10px;font:bold 22px Arial}header span{color:#c0d5ca}main{max-width:1310px;margin:auto;padding:25px 4%}h1{font-size:34px;letter-spacing:-1.4px;margin:0 0 6px}h2{font-size:19px;margin:0 0 15px}p{line-height:1.5;margin:6px 0 12px}small,label{display:block;font-size:12px;color:#536862;font-weight:600;letter-spacing:.5px;margin:10px 0 6px}.line{justify-content:space-between}.tabs{margin:20px 0;flex-wrap:wrap}button,select,textarea{font:inherit;border:1px solid #d9dfd6;border-radius:9px;background:white;padding:10px;color:inherit}button{cursor:pointer;font-weight:600}button:hover{border-color:#16806a}button.active,.primary{background:#126653;color:white;border-color:#126653}.primary{width:100%;margin-top:13px;padding:13px}button:disabled{opacity:.6}select,textarea{width:100%}textarea{resize:vertical}section{display:grid;grid-template-columns:38% 1fr;gap:20px;align-items:start}article{background:white;border:1px solid #dde3da;border-radius:17px;padding:21px;margin-bottom:16px}.badge{background:#e6f5d3;color:#31502b;padding:6px 10px;border-radius:30px;font-size:13px}.prompt{padding:14px;background:#eff4ed;border-radius:12px;margin:13px 0}nav{gap:6px}nav button{flex:1;padding:10px 4px}.grid{display:grid;grid-template-columns:65px repeat(3,1fr);gap:6px;align-items:center}.slot{background:#edf2ef;border-radius:9px;padding:10px;border-left:3px solid #99b3a8}.slot small{margin:3px 0 0}.Confirmed,.Rescheduled,.Promoted{background:#ddf2cd;border-color:#74a044}.empty{background:white;border:1px dashed #bfcac3;color:#64736c}.result{background:#143a33;color:white}.result small{color:#b8dcce}.result h2{color:#d5f38b}.route{color:#d5f38b;font-size:13px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 Consolas,monospace}table{width:100%;border-collapse:collapse}td,th{text-align:left;border-bottom:1px solid #e2e6e1;padding:10px}td{vertical-align:top}summary{cursor:pointer}#notice{color:#a63b25}#output{overflow-wrap:anywhere}@media(max-width:850px){section{display:block}.grid{grid-template-columns:45px repeat(3,1fr);font-size:13px}.slot{padding:6px}article{padding:13px;overflow:auto}header span{display:none}.line{flex-wrap:wrap}h1{font-size:27px}}
+</style>
+<header><i>↗</i><b>Relay</b><span> / &nbsp; Repair operations</span><div style="flex:1"></div><span>● &nbsp; Mock data &nbsp; · &nbsp; No live calls</span></header>
+<main><div class="line"><h1>Visit dispatch</h1><b id="day"></b></div><div class="tabs" id="tabs"></div><div id="notice"></div>
+<section id="desk"><article><div class="line"><h2>Call simulator</h2><button onclick="speak()">▶ Read aloud</button></div>
+<label for="person">CUSTOMER</label><select id="person"></select>
+<div class="prompt" id="promptText">Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.</div>
+<nav id="keys"></nav>
+<label for="example">SAMPLE SCENARIO</label><select id="example" onchange="sample()"></select>
+<label for="reply">What needs repair? Which landmark and time?</label>
+<textarea id="reply" rows="3" placeholder="English, Hindi or Hinglish"></textarea>
+<button class="primary" id="run" onclick="runCall()">Run call →</button></article>
+<div><article id="output" class="result"><h2>Ready for a call</h2>Choose a customer and run a scenario to see the decision.</article><article id="schedule"></article></div></section>
+<div id="other"></div></main>
+<script>
+const $=id=>document.getElementById(id), esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+let data,key='1',tab=0
+function choose(k){key=k;$('keys').innerHTML=['1','2','3','7',''].map((x,i)=>'<button class="'+(x===k?'active':'')+'" onclick="choose(this.value)" value="'+x+'">'+(x||'Missed')+'</button>').join('')}
+function sample(){let c=data.cases[$('example').value];if(c){choose(c[1]);$('reply').value=c[2]}}
+function speak(){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance($('promptText').textContent))}
+async function load(){
+ let res=await fetch('/board');if(!res.ok)throw Error('Database unavailable')
+ data=await res.json();$('day').textContent='Service day  ·  '+data.day
+ let prev=$('person').value
+ $('person').innerHTML=data.rows.filter(r=>r.hour).map(r=>'<option value="'+r.id+'">'+esc(r.name)+'  ·  '+r.hour+':00  ·  '+(r.stop?'Do not call':r.status)+'</option>').join('')
+ if([...$('person').options].some(o=>o.value===prev))$('person').value=prev
+ if(!$('example').options.length){$('example').innerHTML=data.cases.map((c,i)=>'<option value="'+i+'">'+(i+1)+' · '+c[0]+'</option>').join('');$('example').value=11;sample()}
+ let html='<div class="line"><h2>Technician schedule</h2><span class="badge">'+data.rows.filter(r=>r.hour).length+' / 12 booked</span></div><div class="grid"><small>TIME</small>'+data.techs.map(t=>'<b>'+esc(t)+'</b>').join('')
+ for(let h of [9,11,14,16]){html+='<b>'+h+':00</b>';for(let t of [1,2,3]){let r=data.rows.find(x=>x.tech===t&&x.hour===h);html+=r?'<div class="slot '+r.status+'">'+esc(r.name)+'<small>'+r.status+'</small></div>':'<div class="slot empty">Open</div>'}}
+ $('schedule').innerHTML=html+'</div><p>Waiting list &nbsp; · &nbsp; '+data.rows.filter(r=>r.status==='Waiting').map(r=>esc(r.name)).join(' → ')+'</p>';show(tab)
+}
+function table(head,rows){return '<table><tr>'+head.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</table>'}
+async function show(i){
+ tab=i;$('tabs').innerHTML=['Dispatch','Human review','Call history','Test center','Database'].map((x,j)=>'<button class="'+(j===i?'active':'')+'" onclick="show('+j+')">'+x+'</button>').join('')
+ $('desk').style.display=i?'none':'';$('other').innerHTML='';let html=''
+ if(i===1)html=data.reviews?data.reviews.map(d=>'<article><h2>'+esc(d.outcome)+' · Visit '+d.visit+'</h2><p>'+esc(d.reply)+'</p>'+esc(d.reason)+'</article>').join('')||'No pending handoffs.':'MongoDB offline. Calls queued in PostgreSQL.'
+ if(i===2)html='<article><h2>Last 20 attempts</h2>'+table(['Visit','Outcome','Reason'],data.history)+'</article>'
+ if(i===3){let res=await fetch('/tests');if(tab!==3)return;html=res.ok?'<article><h2>All checks passed · isolated rules mode</h2>'+table(['Case','Expected','Actual','Reason'],(await res.json()).map(r=>[r.case,r.expected,r.actual,r.reason]))+'</article>':'Check failed. See server log.'}
+ if(i===4)html='<article><h2>PostgreSQL · tomorrow by technician</h2>'+table(['Technician','Hour','Customer','Status'],data.schedule)+'</article><article><h2>MongoDB · calls.find({human: true})</h2><pre>'+esc(JSON.stringify(data.reviews?.[0]||{},null,2))+'</pre></article>'
+ $('other').innerHTML=html
+}
+async function runCall(){
+ $('run').disabled=true;$('run').textContent='Processing…';$('notice').textContent=''
+ try{const res=await fetch('/call',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({visit:+$('person').value,key,reply:$('reply').value})})
+ if(!res.ok)throw Error('Call failed. Check server log.')
+ const d=await res.json();$('output').innerHTML='<div class="route">'+d.path.join(' → ')+'</div><h2>'+esc(d.outcome)+'</h2><p>'+esc(d.message)+' '+esc(d.reason)+'</p>'+ (d.source?'Source · '+d.source:'')+(d.details?'<small>'+esc(d.engine)+'</small><pre>'+esc(JSON.stringify(d.details,null,2))+'</pre>':'')
+ if(d.pending)$('notice').textContent='MongoDB delivery pending.'
+ await load()
+ }catch(e){$('notice').textContent=e.message}finally{$('run').disabled=false;$('run').textContent='Run call →'}
+}
+load().catch(e=>$('notice').textContent=e.message)
+</script></html>

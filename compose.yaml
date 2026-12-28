@@ -1,0 +1,10 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: relay_demo
+      POSTGRES_DB: relay
+    ports: ["127.0.0.1:55436:5432"]
+  mongo:
+    image: mongo:7
+    ports: ["127.0.0.1:27028:27017"]

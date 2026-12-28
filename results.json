@@ -1,0 +1,136 @@
+[
+  {
+    "case": "Wrong key",
+    "expected": "Invalid",
+    "actual": "Invalid",
+    "reason": "Invalid key. Please press 1, 2 or 3.",
+    "path": [
+      "Calling",
+      "Decision"
+    ]
+  },
+  {
+    "case": "No answer",
+    "expected": "Retry",
+    "actual": "Retry",
+    "reason": "No answer. Retain booking for retry.",
+    "path": [
+      "Calling",
+      "Decision"
+    ]
+  },
+  {
+    "case": "Changed mind",
+    "expected": "Review",
+    "actual": "Review",
+    "reason": "Availability changed. Keep the slot until cancellation or rescheduling is clarified.",
+    "path": [
+      "Calling",
+      "Details",
+      "Decision",
+      "Human queue"
+    ]
+  },
+  {
+    "case": "Vague time",
+    "expected": "Review",
+    "actual": "Review",
+    "reason": "Time is unclear. Please choose 9 am, 11 am, 2 pm or 4 pm.",
+    "path": [
+      "Calling",
+      "Details",
+      "Decision",
+      "Human queue"
+    ]
+  },
+  {
+    "case": "Full slot",
+    "expected": "Full",
+    "actual": "Full",
+    "reason": "Original slot held. Available at 16:00",
+    "path": [
+      "Calling",
+      "Details",
+      "Decision",
+      "Human queue"
+    ]
+  },
+  {
+    "case": "Safety risk",
+    "expected": "Emergency",
+    "actual": "Emergency",
+    "reason": "Possible hazard. Stop using the appliance and seek immediate human assistance.",
+    "path": [
+      "Calling",
+      "Details",
+      "Decision",
+      "Human queue"
+    ]
+  },
+  {
+    "case": "Unknown price",
+    "expected": "Review",
+    "actual": "Review",
+    "reason": "I don't have that information in the service guide. A person will follow up.",
+    "path": [
+      "Calling",
+      "Details",
+      "Decision",
+      "Human queue"
+    ]
+  },
+  {
+    "case": "Stop calls",
+    "expected": "Opted out",
+    "actual": "Opted out",
+    "reason": "Future calls blocked. Booking unchanged.",
+    "path": [
+      "Calling",
+      "Details",
+      "Decision"
+    ]
+  },
+  {
+    "case": "Waitlist",
+    "expected": "Cancelled",
+    "actual": "Cancelled",
+    "reason": "Visit cancelled. Earliest waiting customer Tara assigned the freed slot.",
+    "path": [
+      "Calling",
+      "Decision"
+    ]
+  },
+  {
+    "case": "Hindi",
+    "expected": "Rescheduled",
+    "actual": "Rescheduled",
+    "reason": "Available technician Leela reserved for 16:00. Earliest waiting customer Tara assigned the freed slot.",
+    "path": [
+      "Calling",
+      "Details",
+      "Decision"
+    ]
+  },
+  {
+    "case": "Grounded FAQ",
+    "expected": "FAQ",
+    "actual": "FAQ",
+    "reason": "The inspection fee is ₹299. Parts and labour require a separate quote.",
+    "path": [
+      "Calling",
+      "Details",
+      "Decision"
+    ]
+  },
+  {
+    "case": "Confirmation",
+    "expected": "Confirmed",
+    "actual": "Confirmed",
+    "reason": "Available technician Anil reserved for 9:00.",
+    "path": [
+      "Calling",
+      "Details",
+      "Decision"
+    ]
+  }
+]

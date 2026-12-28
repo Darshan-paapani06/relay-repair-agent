@@ -1,0 +1,10 @@
+{"input": "AC leaking, City Mall, 9 am", "output": {"problem": "AC leaking", "landmark": "City Mall", "hour": 9, "urgent": false}}
+{"input": "Fridge not cooling, SBI bank, 11 am", "output": {"problem": "Fridge not cooling", "landmark": "SBI bank", "hour": 11, "urgent": false}}
+{"input": "Washer rattles, Central Park, 2 pm", "output": {"problem": "Washer rattles", "landmark": "Central Park", "hour": 14, "urgent": false}}
+{"input": "Oven not heating, Lake Road, 4 pm", "output": {"problem": "Oven not heating", "landmark": "Lake Road", "hour": 16, "urgent": false}}
+{"input": "Burning smell from fan, Metro gate, 11 am", "output": {"problem": "Burning smell from fan", "landmark": "Metro gate", "hour": 11, "urgent": true}}
+{"input": "फ्रिज ठंडा नहीं है, मंदिर के पास, शाम 4 बजे", "output": {"problem": "फ्रिज ठंडा नहीं है", "landmark": "मंदिर के पास", "hour": 16, "urgent": false}}
+{"input": "एसी में पानी टपकता है, बैंक के पास, सुबह 9 बजे", "output": {"problem": "एसी में पानी टपकता है", "landmark": "बैंक के पास", "hour": 9, "urgent": false}}
+{"input": "पंखा बंद है, स्कूल के सामने, सुबह 11 बजे", "output": {"problem": "पंखा बंद है", "landmark": "स्कूल के सामने", "hour": 11, "urgent": false}}
+{"input": "गीजर खराब है, पार्क के पास, दोपहर 2 बजे", "output": {"problem": "गीजर खराब है", "landmark": "पार्क के पास", "hour": 14, "urgent": false}}
+{"input": "प्रेस से जलने की गंध, मेट्रो स्टेशन, शाम 4 बजे", "output": {"problem": "प्रेस से जलने की गंध", "landmark": "मेट्रो स्टेशन", "hour": 16, "urgent": true}}
