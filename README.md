@@ -22,6 +22,8 @@ Copy `.env.example` to `.env`. Wait until both databases accept connections. For
 
 ```sh
 python cases.py
+# With Ollama running, verify Hindi and English with no fallback
+python live_check.py
 python app.py
 ```
 
@@ -50,7 +52,7 @@ flowchart TD
 ```
 
 - **State** carries mock visits, key, reply, extracted fields, path and outcome. Safety and opt-out checks take precedence over normal scheduling. Human review is a persisted handoff, not a blocking graph interrupt.
-- **LangChain** combines a bilingual prompt, ChatOpenAI and a Pydantic output parser. Model failures fall back to a limited comma-separated parser. Try `AC leaking, City Mall, 9 am`. Use STRICT_MODEL=1 to surface provider errors. Unsupported or incomplete details trigger review. Small models can misinterpret unrestricted replies.
+- **LangChain** uses a bilingual prompt and a Pydantic output parser. The local Ollama path constrains generation to the JSON schema through a LangChain runnable. Other compatible endpoints use ChatOpenAI. Explicit time markers such as शाम and pm are checked against the original text. Model failures fall back to a limited comma-separated parser. Try `AC leaking, City Mall, 9 am`. Use STRICT_MODEL=1 to surface provider errors. Unsupported or incomplete details trigger review. Small models can misinterpret unrestricted replies.
 - **Retrieval** scores lexical overlap with required intent words in [faq.json](faq.json). In model mode the retrieved passage grounds a LangChain answer. Only an exact match is accepted, otherwise the original quote is used. Rules mode directly returns the passage. A missing match goes to a person. This small index can miss paraphrases.
 - **Scheduling** assumes all technicians can repair all appliances, each slot is one job, and waiting customers accept any opening. Keep the original slot when a request conflicts. Use FIFO for cancellations and released reschedule slots. A transaction lock serializes this small demo. At scale, extract first and lock only the affected team and day with a revision check.
 
@@ -69,3 +71,7 @@ db.getSiblingDB("relay_demo").calls.find({human: true})
 ## LangSmith
 
 Set LANGSMITH_API_KEY locally, then run `python traces.py`. The first fixture runs a confirmation. The second intentionally points extraction to a closed local port with strict errors so that LangSmith records a failed graph run. Open the relay-repair project and share the two mock runs after reviewing their contents. Hosted trace links require a configured account. Never commit .env.
+
+### Live smoke test
+
+On 28 December 2026, the local Qwen3-VL 2B model completed both graph runs with fallback disabled. The English AC complaint was confirmed at 09:00. The Hindi refrigerator request was rescheduled to 16:00. These are two integration checks, not an accuracy benchmark. The application validates explicit times and routine symptom descriptions after generation. An explicit hazard bypasses the model and goes to the human queue.
